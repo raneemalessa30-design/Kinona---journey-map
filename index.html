@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Journey Map - Before & After</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #8566AB;
+      --accent: #D5A24E;
+      --bg: #F8F6FB;
+      --text-main: #171717;
+      --muted: #7B7B7B;
+      --card-bg: #ffffff;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.10);
+      --shadow-light: 0 10px 24px rgba(0,0,0,0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(133,102,171,0.16) 0, transparent 55%),
+        radial-gradient(circle at bottom left, rgba(213,162,78,0.18) 0, transparent 55%),
+        #f4f0fb;
+      color: var(--text-main);
+      direction: rtl;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    .title-main {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0 4px;
+    }
+
+    .subtitle-main {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tag-pill {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background:
+        linear-gradient(135deg, rgba(213,162,78,0.18), rgba(248,246,251,1));
+      color: #7a5a9a;
+      border: 1px solid rgba(213,162,78,0.6);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #ffffff 0, var(--accent) 70%);
+      box-shadow: 0 0 6px rgba(213,162,78,0.8);
+    }
+
+    .journey-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .journey-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .journey-card {
+      background:
+        radial-gradient(circle at top right, rgba(213,162,78,0.12) 0, transparent 55%),
+        #fefefe;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 20px 18px 22px;
+      border: 1px solid rgba(133,102,171,0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .journey-card::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -60px;
+      inset-block-start: -80px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(133,102,171,0.14), transparent 65%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .journey-label {
+      position: relative;
+      z-index: 1;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .journey-label span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .badge-status {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(213,162,78,0.7);
+      background: #fff7e8;
+      color: #8a642e;
+    }
+
+    .journey-grid {
+      position: relative;
+      z-index: 1;
+      margin-top: 6px;
+      border-radius: 18px;
+      background: #fcfbff;
+      border: 1px solid rgba(133,102,171,0.16);
+      overflow: hidden;
+    }
+
+    .lane {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      border-bottom: 1px solid rgba(207,199,217,0.6);
+    }
+
+    .lane:last-child {
+      border-bottom: none;
+    }
+
+    .lane-label {
+      background: linear-gradient(135deg, rgba(133,102,171,0.16), rgba(248,246,251,1));
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      border-inline-start: 3px solid var(--accent);
+    }
+
+    .lane-content {
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .step {
+      background:
+        radial-gradient(circle at top, rgba(133,102,171,0.12) 0, transparent 60%),
+        #fdfbff;
+      border-radius: 14px;
+      padding: 8px 9px;
+      border: 1px solid rgba(133,102,171,0.18);
+      font-size: 12px;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .step::after {
+      content: "➜";
+      position: absolute;
+      inset-inline-start: 4px;
+      inset-block-end: 5px;
+      font-size: 11px;
+      color: rgba(133,102,171,0.7);
+    }
+
+    .step:last-child::after {
+      content: "";
+    }
+
+    .emotion-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .emotion {
+      border-radius: 14px;
+      padding: 7px 9px;
+      font-size: 12px;
+      line-height: 1.6;
+      background: #fff7e8;
+      border: 1px solid rgba(213,162,78,0.6);
+      color: #7b4f14;
+    }
+
+    .pain-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pain {
+      border-radius: 14px;
+      padding: 7px 9px;
+      font-size: 12px;
+      line-height: 1.6;
+      background: #fff0f0;
+      border: 1px solid rgba(217,99,99,0.55);
+      color: #7b2525;
+    }
+
+    .value-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .value {
+      border-radius: 14px;
+      padding: 7px 9px;
+      font-size: 12px;
+      line-height: 1.6;
+      background: #eefaf0;
+      border: 1px solid rgba(104,178,120,0.6);
+      color: #256235;
+    }
+
+    .hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="tag-row">
+      <div class="tag-pill">
+        <span class="tag-dot"></span>
+        Journey Map – قبل / بعد
+      </div>
+      <div class="tag-pill">
+        <span class="tag-dot"></span>
+        كينونة – تجربة الاتصال
+      </div>
+    </div>
+
+    <h1 class="title-main">Journey Map – تجربة الاتصال قبل وبعد التطوير</h1>
+    <p class="subtitle-main">
+      مقارنة بين رحلة العميل اليوم ورحلته المقترحة بعد تطبيق المساعد الذكي الموجّه.
+    </p>
+
+    <div class="journey-wrapper">
+      <!-- BEFORE -->
+      <section class="journey-card">
+        <div class="journey-label">
+          قبل التطوير
+          <span>الوضع الحالي التقريبي</span>
+          <span class="badge-status">Before</span>
+        </div>
+        <div class="journey-grid">
+          <!-- Steps -->
+          <div class="lane">
+            <div class="lane-label">الخطوات</div>
+            <div class="lane-content">
+              <div class="steps-row">
+                <div class="step">يتصل على الرقم الموحد للمجموعة</div>
+                <div class="step">يسمع رد آلي عام وغير محدد</div>
+                <div class="step">يُسأل: "كيف نقدر نساعدك؟"</div>
+                <div class="step">يحاول يشرح بطريقته ويتكرر الشرح</div>
+                <div class="step">ينتهي الاتصال بوعد عام أو غير واضح</div>
+              </div>
+            </div>
+          </div>
+          <!-- Emotions -->
+          <div class="lane">
+            <div class="lane-label">مشاعر العميل</div>
+            <div class="lane-content">
+              <div class="emotion-row">
+                <div class="emotion">فضول بسيط</div>
+                <div class="emotion">أول لمحة حيرة: "أنا عند مين بالضبط؟"</div>
+                <div class="emotion">توتر: "وش أقول؟"</div>
+                <div class="emotion">إرهاق ذهني من التكرار والشرح</div>
+                <div class="emotion">عدم رضا / إحساس إن التجربة ما كانت قد التوقع</div>
+              </div>
+            </div>
+          </div>
+          <!-- Pain points -->
+          <div class="lane">
+            <div class="lane-label">نقاط الألم</div>
+            <div class="lane-content">
+              <div class="pain-row">
+                <div class="pain">عدم وضوح الشركة أو الجهة من البداية</div>
+                <div class="pain">رسالة عامة ما تعطي إحساس بالاختصاص</div>
+                <div class="pain">سؤال مفتوح يحمل العميل عبء التحديد</div>
+                <div class="pain">إحساس بفوضى داخلية / إعادة نفس المعلومات</div>
+                <div class="pain">نهاية ضبابية: ما يعرف وش اللي صار بعد المكالمة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hint">الخلاصة: رحلة تستهلك من طاقة العميل، وتخليه يطلع وهو أقل حماس من أول ما اتصل.</p>
+      </section>
+
+      <!-- AFTER -->
+      <section class="journey-card">
+        <div class="journey-label">
+          بعد التطوير
+          <span>الوضع المقترح مع المساعد الذكي</span>
+          <span class="badge-status">After</span>
+        </div>
+        <div class="journey-grid">
+          <!-- Steps -->
+          <div class="lane">
+            <div class="lane-label">الخطوات</div>
+            <div class="lane-content">
+              <div class="steps-row">
+                <div class="step">يتصل على الرقم الموحد ويسمع تعريف مختصر بالمجموعة</div>
+                <div class="step">يختار كينونة أو يذكر أنه يسأل عن التسويق</div>
+                <div class="step">المساعد الذكي يلتقط النية ويقول: "بسألك 3 أسئلة بسيطة"</div>
+                <div class="step">يجيب على أسئلة موجهة (نشاطه – وضعه الحالي – طريقة التواصل)</div>
+                <div class="step">يسمع ملخص واضح + ماذا سيحدث بعد المكالمة ومتى</div>
+              </div>
+            </div>
+          </div>
+          <!-- Emotions -->
+          <div class="lane">
+            <div class="lane-label">مشاعر العميل</div>
+            <div class="lane-content">
+              <div class="emotion-row">
+                <div class="emotion">ارتياح: "واضح أنا عند مين"</div>
+                <div class="emotion">إحساس باحتراف: "في نظام مرتب"</div>
+                <div class="emotion">اطمئنان: "3 أسئلة وخلاص، الموضوع بسيط"</div>
+                <div class="emotion">إحساس إنه يُفهم بدون ما يتعب نفسه كثير</div>
+                <div class="emotion">ثقة ووضوح: "أنا عارف وش بيصير بعد المكالمة"</div>
+              </div>
+            </div>
+          </div>
+          <!-- Value -->
+          <div class="lane">
+            <div class="lane-label">القيمة المضافة</div>
+            <div class="lane-content">
+              <div class="value-row">
+                <div class="value">تعريف من البداية بالمجموعة + كينونة</div>
+                <div class="value">ربط العميل بالقسم الصح بشكل أسرع</div>
+                <div class="value">تقليل الحمل الذهني بإطار واضح للأسئلة</div>
+                <div class="value">جمع بيانات مفيدة للمبيعات بدون إزعاج العميل</div>
+                <div class="value">نهاية نظيفة ومريحة تعزّز صورة كينونة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hint">الخلاصة: رحلة بسيطة، موجهة، تخلي العميل يحس إنه فاهم ومسيطر، ويتوقع خطوة ما بعد الاتصال بثقة.</p>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
